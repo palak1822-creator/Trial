@@ -122,6 +122,46 @@ const Button = styled.button`
 - **Figma File**: [Dialect Design System](https://www.figma.com/design/9jeg4GspmX2uwoXgv2VBR0/Dialect-%E2%80%93-Design-System---Component-Library--Free---Community-)
 - **Node ID**: 1025-8013
 
+## Extracting Design Tokens from Figma
+
+This project includes comprehensive tools for extracting design tokens from the Figma file.
+
+### Extraction Scripts
+
+```bash
+# Extract all tokens from the Figma file (Node.js)
+npm run extract-tokens
+
+# Extract tokens using Python
+npm run extract-tokens-py
+
+# Extract from specific node (1226-1177 - Variables & Styles)
+npm run extract-node
+
+# Transform extracted tokens to project format
+npm run transform-tokens
+```
+
+### Requirements
+
+- Figma Personal Access Token (already configured in scripts)
+- Network access to api.figma.com
+
+### Extraction Process
+
+1. **Run extraction**: `npm run extract-node`
+   - Fetches variables, styles, and specific nodes from Figma
+   - Saves raw data to JSON files
+
+2. **Transform tokens**: `npm run transform-tokens`
+   - Converts raw data to project format
+   - Updates `design-system-rules.json`
+   - Updates `styles/design-tokens.ts`
+
+3. **Verify**: View the style guide at `http://localhost:3000/styleguide`
+
+For detailed instructions, see [FIGMA_EXTRACTION_GUIDE.md](FIGMA_EXTRACTION_GUIDE.md) and [EXTRACTION_SUMMARY.md](EXTRACTION_SUMMARY.md).
+
 ## Development
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with the App Router.
@@ -132,6 +172,10 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with the App Route
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
+- `npm run extract-tokens` - Extract design tokens from Figma (Node.js)
+- `npm run extract-tokens-py` - Extract design tokens from Figma (Python)
+- `npm run extract-node` - Extract from specific Figma node
+- `npm run transform-tokens` - Transform raw tokens to project format
 
 ## TypeScript Support
 

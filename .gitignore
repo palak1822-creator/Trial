@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Figma extraction outputs
+figma-*.json
+extracted-*.json
+organized-styles.json
